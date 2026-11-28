@@ -1,420 +1,436 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>THADI ART — Creative Portfolio</title>
-  <meta name="description" content="A creative portfolio featuring graphic design and artistic explorations.">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>THADIART — Creative Portfolio</title>
+    <meta
+      name="description"
+      content="A creative portfolio featuring graphic design and artistic explorations."
+    />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
 
-  <style>
-    :root {
-      --cor-texto-escuro: #33170B;
-      --cor-rosa-suave: #E6C8C8;
-      --cor-creme-fundo: #FBF6EC;
-      --cor-verde-lima: #B2CE46;
-      --cor-verde-claro: #C8DE7A;
-      --cor-marrom-keycap: #5E3828;
-    }
+    <style>
+      :root {
+        --cor-texto-escuro: #33170b;
+        --cor-rosa-suave: #e6c8c8;
+        --cor-creme-fundo: #fbf6ec;
+        --cor-verde-lima: #b2ce46;
+        --cor-verde-claro: #c8de7a;
+        --cor-marrom-keycap: #5e3828;
+      }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
 
-    html {
-      scroll-behavior: smooth;
-    }
+      html {
+        scroll-behavior: smooth;
+      }
 
-    body {
-      background: var(--cor-creme-fundo);
-      color: var(--cor-texto-escuro);
-      font-family: 'DM Sans', sans-serif;
-    }
+      body {
+        background: var(--cor-creme-fundo);
+        color: var(--cor-texto-escuro);
+        font-family: 'DM Sans', sans-serif;
+      }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
 
-    header {
-      padding: 25px 7%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid rgba(51,23,11,.15);
-    }
-
-    .logo {
-      font-family: 'Playfair Display', serif;
-      font-size: 27px;
-      font-weight: 700;
-      letter-spacing: 2px;
-    }
-
-    nav {
-      display: flex;
-      gap: 28px;
-      font-size: 13px;
-    }
-
-    nav a:hover {
-      text-decoration: underline;
-    }
-
-    .hero {
-      min-height: 590px;
-      padding: 100px 10%;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .eyebrow {
-      text-transform: uppercase;
-      letter-spacing: 3px;
-      font-size: 11px;
-      font-weight: 700;
-      margin-bottom: 25px;
-    }
-
-    h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(55px, 9vw, 110px);
-      line-height: .98;
-      max-width: 850px;
-      font-weight: 500;
-    }
-
-    h1 span {
-      color: var(--cor-marrom-keycap);
-      font-style: italic;
-    }
-
-    .hero-description {
-      margin-top: 30px;
-      max-width: 390px;
-      line-height: 1.8;
-      font-size: 15px;
-    }
-
-    .hero-decoration {
-      position: absolute;
-      right: 10%;
-      top: 24%;
-      width: 190px;
-      height: 190px;
-      background: var(--cor-rosa-suave);
-      border-radius: 52% 48% 65% 35%;
-      transform: rotate(-25deg);
-      z-index: -0;
-      opacity: .8;
-    }
-
-    .hero-decoration::after {
-      content: "";
-      position: absolute;
-      width: 100px;
-      height: 100px;
-      background: var(--cor-verde-lima);
-      border-radius: 50%;
-      right: -30px;
-      bottom: -20px;
-    }
-
-    .section {
-      padding: 90px 7%;
-    }
-
-    .section-heading {
-      display: flex;
-      justify-content: space-between;
-      align-items: end;
-      margin-bottom: 40px;
-      gap: 20px;
-    }
-
-    h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(38px, 6vw, 64px);
-      font-weight: 500;
-    }
-
-    .section-heading p {
-      font-size: 13px;
-    }
-
-    .works-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 25px;
-    }
-
-    .work-card {
-      min-width: 0;
-    }
-
-    .work-art {
-      height: 340px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      overflow: hidden;
-      transition: transform .3s;
-    }
-
-    .work-card:hover .work-art {
-      transform: translateY(-5px);
-    }
-
-    .art-one {
-      background: var(--cor-rosa-suave);
-    }
-
-    .art-two {
-      background: var(--cor-verde-claro);
-    }
-
-    .art-three {
-      background: var(--cor-verde-lima);
-    }
-
-    .art-four {
-      background: #E8D9C7;
-    }
-
-    .art-shape {
-      width: 150px;
-      height: 190px;
-      border-radius: 48% 52% 20% 20%;
-      background: var(--cor-marrom-keycap);
-      transform: rotate(-12deg);
-    }
-
-    .art-two .art-shape {
-      background: var(--cor-rosa-suave);
-      border-radius: 50%;
-      transform: rotate(20deg) scale(1.2);
-    }
-
-    .art-three .art-shape {
-      background: var(--cor-creme-fundo);
-      border-radius: 10px 90px 10px 90px;
-      transform: rotate(30deg);
-    }
-
-    .art-four .art-shape {
-      background: var(--cor-verde-lima);
-      border-radius: 50% 10% 50% 10%;
-      transform: rotate(-30deg);
-    }
-
-    .work-info {
-      display: flex;
-      justify-content: space-between;
-      padding: 15px 0 25px;
-      font-size: 14px;
-    }
-
-    .work-info span:last-child {
-      opacity: .65;
-    }
-
-    .about {
-      background: var(--cor-rosa-suave);
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 60px;
-      align-items: center;
-    }
-
-    .about h2 {
-      max-width: 500px;
-    }
-
-    .about p {
-      line-height: 1.9;
-      font-size: 15px;
-      margin-bottom: 18px;
-    }
-
-    .about-note {
-      font-family: 'Playfair Display', serif;
-      font-size: 24px;
-      font-style: italic;
-      background: var(--cor-creme-fundo);
-      padding: 45px;
-      transform: rotate(2deg);
-    }
-
-    .contact {
-      text-align: center;
-      padding: 110px 7%;
-    }
-
-    .contact h2 {
-      margin-bottom: 20px;
-    }
-
-    .contact p {
-      margin-bottom: 30px;
-    }
-
-    .contact-button {
-      display: inline-block;
-      background: var(--cor-texto-escuro);
-      color: var(--cor-creme-fundo);
-      padding: 16px 35px;
-      border-radius: 50px;
-      font-size: 13px;
-    }
-
-    .contact-button:hover {
-      background: var(--cor-marrom-keycap);
-    }
-
-    footer {
-      background: var(--cor-texto-escuro);
-      color: var(--cor-creme-fundo);
-      padding: 25px 7%;
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      gap: 15px;
-    }
-
-    @media (max-width: 650px) {
       header {
-        flex-direction: column;
-        gap: 18px;
+        padding: 25px 7%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid rgba(51, 23, 11, 0.15);
+      }
+
+      .logo {
+        font-family: 'Playfair Display', serif;
+        font-size: 27px;
+        font-weight: 700;
+        letter-spacing: 2px;
       }
 
       nav {
-        gap: 17px;
+        display: flex;
+        gap: 28px;
+        font-size: 13px;
+      }
+
+      nav a:hover {
+        text-decoration: underline;
       }
 
       .hero {
-        min-height: 520px;
-        padding: 75px 7%;
+        min-height: 590px;
+        padding: 100px 10%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .eyebrow {
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        font-size: 11px;
+        font-weight: 700;
+        margin-bottom: 25px;
+      }
+
+      h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(55px, 9vw, 110px);
+        line-height: 0.98;
+        max-width: 850px;
+        font-weight: 500;
+      }
+
+      h1 span {
+        color: var(--cor-marrom-keycap);
+        font-style: italic;
+      }
+
+      .hero-description {
+        margin-top: 30px;
+        max-width: 390px;
+        line-height: 1.8;
+        font-size: 15px;
       }
 
       .hero-decoration {
-        right: -35px;
-        top: 12%;
-        width: 140px;
-        height: 140px;
+        position: absolute;
+        right: 10%;
+        top: 24%;
+        width: 190px;
+        height: 190px;
+        background: var(--cor-rosa-suave);
+        border-radius: 52% 48% 65% 35%;
+        transform: rotate(-25deg);
+        z-index: -0;
+        opacity: 0.8;
       }
 
-      .works-grid,
-      .about {
-        grid-template-columns: 1fr;
+      .hero-decoration::after {
+        content: '';
+        position: absolute;
+        width: 100px;
+        height: 100px;
+        background: var(--cor-verde-lima);
+        border-radius: 50%;
+        right: -30px;
+        bottom: -20px;
       }
 
-      .work-art {
-        height: 280px;
+      .section {
+        padding: 90px 7%;
       }
 
       .section-heading {
-        align-items: start;
-        flex-direction: column;
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        margin-bottom: 40px;
+        gap: 20px;
+      }
+
+      h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(38px, 6vw, 64px);
+        font-weight: 500;
+      }
+
+      .section-heading p {
+        font-size: 13px;
+      }
+
+      .works-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+      }
+
+      .work-card {
+        min-width: 0;
+      }
+
+      .work-art {
+        height: 340px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        transition: transform 0.3s;
+      }
+
+      .work-card:hover .work-art {
+        transform: translateY(-5px);
+      }
+
+      .art-one {
+        background: var(--cor-rosa-suave);
+      }
+
+      .art-two {
+        background: var(--cor-verde-claro);
+      }
+
+      .art-three {
+        background: var(--cor-verde-lima);
+      }
+
+      .art-four {
+        background: #e8d9c7;
+      }
+
+      .art-shape {
+        width: 150px;
+        height: 190px;
+        border-radius: 48% 52% 20% 20%;
+        background: var(--cor-marrom-keycap);
+        transform: rotate(-12deg);
+      }
+
+      .art-two .art-shape {
+        background: var(--cor-rosa-suave);
+        border-radius: 50%;
+        transform: rotate(20deg) scale(1.2);
+      }
+
+      .art-three .art-shape {
+        background: var(--cor-creme-fundo);
+        border-radius: 10px 90px 10px 90px;
+        transform: rotate(30deg);
+      }
+
+      .art-four .art-shape {
+        background: var(--cor-verde-lima);
+        border-radius: 50% 10% 50% 10%;
+        transform: rotate(-30deg);
+      }
+
+      .work-info {
+        display: flex;
+        justify-content: space-between;
+        padding: 15px 0 25px;
+        font-size: 14px;
+      }
+
+      .work-info span:last-child {
+        opacity: 0.65;
+      }
+
+      .about {
+        background: var(--cor-rosa-suave);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: center;
+      }
+
+      .about h2 {
+        max-width: 500px;
+      }
+
+      .about p {
+        line-height: 1.9;
+        font-size: 15px;
+        margin-bottom: 18px;
+      }
+
+      .about-note {
+        font-family: 'Playfair Display', serif;
+        font-size: 24px;
+        font-style: italic;
+        background: var(--cor-creme-fundo);
+        padding: 45px;
+        transform: rotate(2deg);
+      }
+
+      .contact {
+        text-align: center;
+        padding: 110px 7%;
+      }
+
+      .contact h2 {
+        margin-bottom: 20px;
+      }
+
+      .contact p {
+        margin-bottom: 30px;
+      }
+
+      .contact-button {
+        display: inline-block;
+        background: var(--cor-texto-escuro);
+        color: var(--cor-creme-fundo);
+        padding: 16px 35px;
+        border-radius: 50px;
+        font-size: 13px;
+      }
+
+      .contact-button:hover {
+        background: var(--cor-marrom-keycap);
       }
 
       footer {
-        flex-direction: column;
-        text-align: center;
+        background: var(--cor-texto-escuro);
+        color: var(--cor-creme-fundo);
+        padding: 25px 7%;
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        gap: 15px;
       }
-    }
-  </style>
-</head>
 
-<body>
-  <header>
-    <a href="#" class="logo">THADI ART.</a>
-    <nav>
-      <a href="#works">Works</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
+      @media (max-width: 650px) {
+        header {
+          flex-direction: column;
+          gap: 18px;
+        }
 
-  <main>
-    <section class="hero">
-      <div class="hero-decoration"></div>
-      <p class="eyebrow">Graphic Design · Art · Creativity</p>
-      <h1>A little chaos.<br>A lot of <span>creativity.</span></h1>
-      <p class="hero-description">
-        Exploring ideas, colors and shapes through design and art.
-        Welcome to my little creative universe.
-      </p>
-    </section>
+        nav {
+          gap: 17px;
+        }
 
-    <section class="section" id="works">
-      <div class="section-heading">
-        <h2>Selected Works</h2>
-        <p>A collection of ideas and experiments.</p>
-      </div>
+        .hero {
+          min-height: 520px;
+          padding: 75px 7%;
+        }
 
-      <div class="works-grid">
-        <article class="work-card">
-          <div class="work-art art-one"><div class="art-shape"></div></div>
-          <div class="work-info"><strong>Project One</strong><span>Graphic Design</span></div>
-        </article>
+        .hero-decoration {
+          right: -35px;
+          top: 12%;
+          width: 140px;
+          height: 140px;
+        }
 
-        <article class="work-card">
-          <div class="work-art art-two"><div class="art-shape"></div></div>
-          <div class="work-info"><strong>Project Two</strong><span>Art Direction</span></div>
-        </article>
+        .works-grid,
+        .about {
+          grid-template-columns: 1fr;
+        }
 
-        <article class="work-card">
-          <div class="work-art art-three"><div class="art-shape"></div></div>
-          <div class="work-info"><strong>Project Three</strong><span>Illustration</span></div>
-        </article>
+        .work-art {
+          height: 280px;
+        }
 
-        <article class="work-card">
-          <div class="work-art art-four"><div class="art-shape"></div></div>
-          <div class="work-info"><strong>Project Four</strong><span>Creative Study</span></div>
-        </article>
-      </div>
-    </section>
+        .section-heading {
+          align-items: start;
+          flex-direction: column;
+        }
 
-    <section class="section about" id="about">
-      <div>
-        <p class="eyebrow">A little about me</p>
-        <h2>Designing with curiosity and feeling.</h2>
-      </div>
-      <div>
-        <p>
-          Hello! I'm the creative mind behind THADI ART.
-          This is a space where I share my graphic design projects,
-          artistic experiments and everything in between.
+        footer {
+          flex-direction: column;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <a href="#" class="logo">THADIART.</a>
+      <nav>
+        <a href="#works">Works</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-decoration"></div>
+        <p class="eyebrow">Graphic Design · Art · Creativity</p>
+        <h1>A little chaos.<br />A lot of <span>creativity.</span></h1>
+        <p class="hero-description">
+          Exploring ideas, colors and shapes through design and art. Welcome to
+          my little creative universe.
         </p>
-        <p>
-          I believe in playful ideas, thoughtful details and
-          the beauty of creating something unique.
-        </p>
-        <div class="about-note">"Creativity lives in the little details."</div>
-      </div>
-    </section>
+      </section>
 
-    <section class="contact" id="contact">
-      <p class="eyebrow">Let's create something</p>
-      <h2>Have a project in mind?</h2>
-      <p>I'd love to hear from you.</p>
-      <a class="contact-button" href="mailto:hello@thadiart.com">GET IN TOUCH</a>
-    </section>
-  </main>
+      <section class="section" id="works">
+        <div class="section-heading">
+          <h2>Selected Works</h2>
+          <p>A collection of ideas and experiments.</p>
+        </div>
 
-  <footer>
-    <span>© 2026 THADI ART</span>
-    <span>Made with creativity ♡</span>
-  </footer>
-</body>
+        <div class="works-grid">
+          <article class="work-card">
+            <div class="work-art art-one"><div class="art-shape"></div></div>
+            <div class="work-info">
+              <strong>Project One</strong><span>Graphic Design</span>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div class="work-art art-two"><div class="art-shape"></div></div>
+            <div class="work-info">
+              <strong>Project Two</strong><span>Art Direction</span>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div class="work-art art-three"><div class="art-shape"></div></div>
+            <div class="work-info">
+              <strong>Project Three</strong><span>Illustration</span>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div class="work-art art-four"><div class="art-shape"></div></div>
+            <div class="work-info">
+              <strong>Project Four</strong><span>Creative Study</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section about" id="about">
+        <div>
+          <p class="eyebrow">A little about me</p>
+          <h2>Designing with curiosity and feeling.</h2>
+        </div>
+        <div>
+          <p>
+            Hello! I'm the creative mind behind THADIART. This is a space where
+            I share my graphic design projects, artistic experiments and
+            everything in between.
+          </p>
+          <p>
+            I believe in playful ideas, thoughtful details and the beauty of
+            creating something unique.
+          </p>
+          <div class="about-note">
+            "Creativity lives in the little details."
+          </div>
+        </div>
+      </section>
+
+      <section class="contact" id="contact">
+        <p class="eyebrow">Let's create something</p>
+        <h2>Have a project in mind?</h2>
+        <p>I'd love to hear from you.</p>
+        <a class="contact-button" href="mailto:studio@thadiart.com"
+          >GET IN TOUCH</a
+        >
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 THADIART</span>
+      <span>Made with creativity ♡</span>
+    </footer>
+  </body>
 </html>
-
